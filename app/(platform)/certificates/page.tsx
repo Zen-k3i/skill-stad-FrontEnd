@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { format } from "date-fns";
 import { Award, CheckCircle2 } from "lucide-react";
 
+import { Certificate } from "@/components/skill-stad/certificate";
+import { CertificateExport } from "@/components/skill-stad/certificate-export";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -15,6 +18,8 @@ export const metadata = {
 };
 
 export default function CertificatesPage() {
+  const issued = format(new Date(), "MMMM d, yyyy");
+
   return (
     <div className="w-full max-w-none">
       <h1 className="font-heading text-foreground mb-3 text-2xl font-semibold tracking-tight md:text-3xl">
@@ -34,12 +39,33 @@ export default function CertificatesPage() {
             <div>
               <CardTitle className="text-lg">How you earn one</CardTitle>
               <CardDescription className="mt-1 leading-relaxed">
-                Pass every lesson assessment (≥ 80%), complete required projects,
-                and we generate a verifiable credential for your portfolio.
+                Pass every lesson assessment (≥ 80%), complete required
+                projects, and we generate a verifiable credential for your
+                portfolio.
               </CardDescription>
             </div>
           </div>
         </CardHeader>
+      </Card>
+
+      <Card className="mb-8">
+        <CardHeader>
+          <CardTitle className="text-lg">Certificate preview</CardTitle>
+          <CardDescription className="mt-1">
+            Includes a static Skill-Stad signature mark. Download a PNG for your
+            records — connect your API to fill real names and course data.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="overflow-x-auto pb-6">
+          <CertificateExport filename="skill-stad-certificate.png">
+            <Certificate
+              issuedDate={issued}
+              recipientName="Jamie Lee Smith"
+              courseName="Advanced UX Research & Interaction Design"
+              description="Awarded for successfully completing all modules, assessments, and portfolio requirements for this program."
+            />
+          </CertificateExport>
+        </CardContent>
       </Card>
 
       <Card>
@@ -51,10 +77,13 @@ export default function CertificatesPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="text-muted-foreground flex flex-col items-center gap-4 py-12 text-center text-sm">
-          <CheckCircle2 className="text-muted-foreground/50 size-12" aria-hidden />
+          <CheckCircle2
+            className="text-muted-foreground/50 size-12"
+            aria-hidden
+          />
           <p>
-            No certificates yet. Finish a full course path with passing scores to
-            unlock your first credential.
+            No certificates yet. Finish a full course path with passing scores
+            to unlock your first credential.
           </p>
           <Button render={<Link href="/courses" />}>Go to courses</Button>
         </CardContent>

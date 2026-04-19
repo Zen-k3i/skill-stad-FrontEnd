@@ -21,7 +21,5 @@ export const platformNav: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/courses", label: "My courses", icon: BookOpen },
   { href: "/resources", label: "Resources", icon: Library },
-  { href: "/exams", label: "Exam updates", icon: CalendarDays },
-  { href: "/schools", label: "Schools", icon: GraduationCap },
   { href: "/certificates", label: "Certificates", icon: Award },
 ];

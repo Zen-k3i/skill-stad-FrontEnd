@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 
-import { getMyCourses } from "@/lib/mock-data";
+import { getCourseEnrollmentStats, getMyCourses } from "@/lib/mock-data";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -45,7 +45,9 @@ export default function CoursesPage() {
         </Card>
       ) : (
         <ul className="grid gap-6 sm:grid-cols-2">
-          {myCourses.map((course) => (
+          {myCourses.map((course) => {
+            const stats = getCourseEnrollmentStats(course.id);
+            return (
             <li key={course.id}>
               <Card className="flex h-full flex-col">
                 <CardHeader>
@@ -53,7 +55,7 @@ export default function CoursesPage() {
                     <span className="bg-primary/10 text-primary inline-flex size-10 items-center justify-center rounded-xl">
                       <BookOpen className="size-5" aria-hidden />
                     </span>
-                    <Badge variant="secondary">{course.skillTag}</Badge>
+                    <Badge variant="secondary">{course.level}</Badge>
                   </div>
                   <CardTitle className="font-heading text-xl leading-snug">
                     {course.title}
@@ -65,11 +67,11 @@ export default function CoursesPage() {
                 <CardContent className="flex-1 space-y-3">
                   <div className="flex justify-between text-xs font-medium">
                     <span className="text-muted-foreground">Your progress</span>
-                    <span className="tabular-nums">{course.progressPercent}%</span>
+                    <span className="tabular-nums">{stats.progressPercent}%</span>
                   </div>
-                  <Progress value={course.progressPercent} className="h-2" />
+                  <Progress value={stats.progressPercent} className="h-2" />
                   <p className="text-muted-foreground text-xs">
-                    {course.lessonsDone} of {course.lessonsTotal} lessons
+                    {stats.lessonsDone} of {stats.lessonsTotal} lessons
                     completed
                   </p>
                 </CardContent>
@@ -84,7 +86,8 @@ export default function CoursesPage() {
                 </CardFooter>
               </Card>
             </li>
-          ))}
+          );
+          })}
         </ul>
       )}
     </div>

@@ -1,25 +1,6 @@
+import { CourseSummary } from "./type/course";
+
 export type CourseSectionId = "data" | "web" | "design";
-
-export type CatalogBadge = "Free" | "Free Trial" | "New";
-
-export type CatalogKind = "Course" | "Guided Project";
-
-export type CourseSummary = {
-  id: string;
-  title: string;
-  description: string;
-  skillTag: string;
-  progressPercent: number;
-  lessonsTotal: number;
-  lessonsDone: number;
-  /** Dashboard catalog grid */
-  sectionId: CourseSectionId;
-  thumbnailUrl: string;
-  providerName: string;
-  providerInitials: string;
-  catalogBadge?: CatalogBadge;
-  catalogKind: CatalogKind;
-};
 
 export type LessonItem = {
   id: string;
@@ -34,7 +15,13 @@ export type ResourceItem = {
   title: string;
   techTag: string;
   type: "Video" | "Doc" | "Repo";
-  category: "Backend" | "DevOps" | "Database" | "Frontend" | "Security" | "Data";
+  category:
+    | "Backend"
+    | "DevOps"
+    | "Database"
+    | "Frontend"
+    | "Security"
+    | "Data";
 };
 
 export const courseCatalogSections: {
@@ -46,86 +33,120 @@ export const courseCatalogSections: {
   { id: "design", title: "Design & UX" },
 ];
 
+/** Which catalog section a course appears under (not part of API `CourseSummary`). */
+export const courseSectionByCourseId: Record<string, CourseSectionId> = {
+  "full-stack-js": "web",
+  "ux-ui-foundations": "design",
+  "data-analysis-python": "data",
+  "ml-fundamentals": "data",
+  "devops-fundamentals": "web",
+};
+
 export const courses: CourseSummary[] = [
   {
     id: "full-stack-js",
     title: "Full-stack JavaScript",
-    description: "Node, React, and deployment — from first route to production.",
-    skillTag: "JavaScript",
-    progressPercent: 42,
-    lessonsTotal: 24,
-    lessonsDone: 10,
-    sectionId: "web",
-    thumbnailUrl: "https://picsum.photos/seed/skillstad-fs/640/360",
-    providerName: "Skill-Stad",
-    providerInitials: "SS",
-    catalogBadge: "Free Trial",
-    catalogKind: "Course",
+    slug: "full-stack-js",
+    description:
+      "Node, React, and deployment — from first route to production.",
+    image: "https://picsum.photos/seed/skillstad-fs/640/360",
+    level: "Intermediate",
+    published: true,
+    createdAt: "2025-06-01T08:00:00.000Z",
+    updatedAt: "2026-03-10T14:30:00.000Z",
   },
   {
     id: "ux-ui-foundations",
     title: "UX/UI foundations",
+    slug: "ux-ui-foundations",
     description: "Research, wireframes, and accessible interface patterns.",
-    skillTag: "UX/UI",
-    progressPercent: 0,
-    lessonsTotal: 18,
-    lessonsDone: 0,
-    sectionId: "design",
-    thumbnailUrl: "https://picsum.photos/seed/skillstad-ux/640/360",
-    providerName: "Skill-Stad",
-    providerInitials: "SS",
-    catalogBadge: "Free",
-    catalogKind: "Guided Project",
+    image: "https://picsum.photos/seed/skillstad-ux/640/360",
+    level: "Beginner",
+    published: true,
+    createdAt: "2025-07-12T10:00:00.000Z",
+    updatedAt: "2026-01-20T09:15:00.000Z",
   },
   {
     id: "data-analysis-python",
     title: "Data analysis with Python",
+    slug: "data-analysis-python",
     description: "Pandas, visualization, and communicating insights.",
-    skillTag: "Data",
-    progressPercent: 78,
-    lessonsTotal: 16,
-    lessonsDone: 12,
-    sectionId: "data",
-    thumbnailUrl: "https://picsum.photos/seed/skillstad-data/640/360",
-    providerName: "Skill-Stad",
-    providerInitials: "SS",
-    catalogBadge: "Free Trial",
-    catalogKind: "Course",
+    image: "https://picsum.photos/seed/skillstad-data/640/360",
+    level: "Beginner",
+    published: true,
+    createdAt: "2025-05-20T07:00:00.000Z",
+    updatedAt: "2026-02-28T11:00:00.000Z",
   },
   {
     id: "ml-fundamentals",
     title: "Machine learning fundamentals",
+    slug: "ml-fundamentals",
     description: "Models, evaluation, and responsible use of ML in products.",
-    skillTag: "Data",
-    progressPercent: 0,
-    lessonsTotal: 20,
-    lessonsDone: 0,
-    sectionId: "data",
-    thumbnailUrl: "https://picsum.photos/seed/skillstad-ml/640/360",
-    providerName: "Skill-Stad",
-    providerInitials: "SS",
-    catalogBadge: "Free",
-    catalogKind: "Course",
+    image: "https://picsum.photos/seed/skillstad-ml/640/360",
+    level: "Intermediate",
+    published: true,
+    createdAt: "2025-08-01T12:00:00.000Z",
+    updatedAt: "2026-04-01T16:45:00.000Z",
   },
   {
     id: "devops-fundamentals",
     title: "DevOps & cloud basics",
+    slug: "devops-fundamentals",
     description: "CI/CD, containers, and deploying with confidence.",
-    skillTag: "DevOps",
-    progressPercent: 0,
-    lessonsTotal: 14,
-    lessonsDone: 0,
-    sectionId: "web",
-    thumbnailUrl: "https://picsum.photos/seed/skillstad-devops/640/360",
-    providerName: "Skill-Stad",
-    providerInitials: "SS",
-    catalogBadge: "New",
-    catalogKind: "Course",
+    image: "https://picsum.photos/seed/skillstad-devops/640/360",
+    level: "Beginner",
+    published: true,
+    createdAt: "2025-09-15T09:30:00.000Z",
+    updatedAt: "2026-03-22T08:00:00.000Z",
   },
 ];
 
-export function getCoursesInSection(sectionId: CourseSectionId): CourseSummary[] {
-  return courses.filter((c) => c.sectionId === sectionId);
+/** Mock enrollment progress for dashboard / my-courses (separate from API course payload). */
+export const courseEnrollmentByCourseId: Record<
+  string,
+  { progressPercent: number; lessonsDone: number; lessonsTotal: number }
+> = {
+  "full-stack-js": {
+    progressPercent: 42,
+    lessonsDone: 10,
+    lessonsTotal: 24,
+  },
+  "ux-ui-foundations": {
+    progressPercent: 0,
+    lessonsDone: 0,
+    lessonsTotal: 18,
+  },
+  "data-analysis-python": {
+    progressPercent: 78,
+    lessonsDone: 12,
+    lessonsTotal: 16,
+  },
+  "ml-fundamentals": {
+    progressPercent: 0,
+    lessonsDone: 0,
+    lessonsTotal: 20,
+  },
+  "devops-fundamentals": {
+    progressPercent: 0,
+    lessonsDone: 0,
+    lessonsTotal: 14,
+  },
+};
+
+export function getCourseEnrollmentStats(courseId: string) {
+  return (
+    courseEnrollmentByCourseId[courseId] ?? {
+      progressPercent: 0,
+      lessonsDone: 0,
+      lessonsTotal: 0,
+    }
+  );
+}
+
+export function getCoursesInSection(
+  sectionId: CourseSectionId,
+): CourseSummary[] {
+  return courses.filter((c) => courseSectionByCourseId[c.id] === sectionId);
 }
 
 export function getCourse(id: string): CourseSummary | undefined {

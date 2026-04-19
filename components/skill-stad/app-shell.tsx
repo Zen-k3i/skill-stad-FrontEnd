@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   Bell,
   GraduationCap,
+  LogOut,
   Menu,
   Search,
   Smartphone,
@@ -89,17 +90,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span className="font-heading text-lg">Skill-Stad</span>
         </Link>
         <NavList />
-        <div className="mt-auto rounded-2xl border border-dashed border-border bg-muted/40 p-4">
-          <p className="text-muted-foreground mb-2 text-xs font-medium">
-            Learn on the go
-          </p>
-          <div className="text-muted-foreground flex items-center gap-3">
-            <Smartphone className="size-10 shrink-0 opacity-80" aria-hidden />
-            <p className="text-xs leading-snug">
-              Mobile app coming soon — same progress, offline-friendly lessons.
-            </p>
-          </div>
-        </div>
       </aside>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
@@ -150,20 +140,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="ml-auto flex items-center gap-1">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="text-muted-foreground"
-              aria-label="Notifications"
-            >
-              <Bell className="size-5" />
-            </Button>
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
                   <Button
                     variant="ghost"
-                    className="gap-2 px-2"
+                    size="icon-lg"
+                    className="rounded-full md:h-9 md:w-auto md:min-w-0 md:gap-2 md:px-2.5"
                     aria-label="Account menu"
                   />
                 }
@@ -197,6 +180,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     Profile & account
                   </DropdownMenuItem>
                   <DropdownMenuItem render={<Link href="/login" />}>
+                    <LogOut className="size-4" aria-hidden />
                     Log out
                   </DropdownMenuItem>
                 </DropdownMenuGroup>

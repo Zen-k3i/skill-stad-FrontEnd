@@ -2,7 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Circle, Lock, PlayCircle } from "lucide-react";
 
-import { getCourse, lessonsByCourse } from "@/lib/mock-data";
+import {
+  getCourse,
+  getCourseEnrollmentStats,
+  lessonsByCourse,
+} from "@/lib/mock-data";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -36,6 +40,7 @@ export default async function CourseDetailPage({ params }: Props) {
   if (!course) notFound();
 
   const lessons = lessonsByCourse[courseId] ?? [];
+  const stats = getCourseEnrollmentStats(courseId);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -55,9 +60,9 @@ export default async function CourseDetailPage({ params }: Props) {
 
       <div className="mb-8">
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <Badge>{course.skillTag}</Badge>
+          <Badge>{course.level}</Badge>
           <span className="text-muted-foreground text-sm tabular-nums">
-            {course.lessonsDone}/{course.lessonsTotal} lessons
+            {stats.lessonsDone}/{stats.lessonsTotal} lessons
           </span>
         </div>
         <h1 className="font-heading text-foreground mb-3 text-3xl font-semibold tracking-tight">
@@ -71,9 +76,9 @@ export default async function CourseDetailPage({ params }: Props) {
         <div className="mt-6 max-w-md space-y-2">
           <div className="flex justify-between text-sm font-medium">
             <span>Course progress</span>
-            <span className="tabular-nums">{course.progressPercent}%</span>
+            <span className="tabular-nums">{stats.progressPercent}%</span>
           </div>
-          <Progress value={course.progressPercent} className="h-2.5" />
+          <Progress value={stats.progressPercent} className="h-2.5" />
         </div>
       </div>
 
